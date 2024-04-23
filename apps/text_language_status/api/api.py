@@ -3,7 +3,7 @@ from django.http import HttpResponse, Http404
 from django.core.exceptions import ValidationError
 from ninja_extra import NinjaExtraAPI
 
-from apps.text_language_status.api.schems import StatusOut
+from text_language_status.api.schems import StatusOut
 from utilities.api.auth import ApiKey
 from utilities.api.docs.multiple_docs import MixedDocs
 from utilities.api.setup_throttle import (
@@ -11,8 +11,9 @@ from utilities.api.setup_throttle import (
     User100PerDayRateThrottle,
 )
 from ninja_extra.throttling import throttle
-from apps.text_language_status.models import TextLanguageManagerModel
-from utilities.api.docs.apps.status import status_api_kwargs, description
+from text_language_status.models import TextLanguageManagerModel
+from utilities.api.docs.apps.status import status_api_kwargs, revoke_status_api_kwargs, description
+from utilities.task.revoke_task import revoke_task
 
 api = NinjaExtraAPI(
     docs_url="/docs/<engine>",
@@ -38,3 +39,11 @@ def status_detail(request, status_id):
         id=status_id, user=request.user, is_deleted=False
     )
     return status_obj
+
+
+@api.get("/status/revoke/{status_id}", **revoke_status_api_kwargs)
+@throttle(User60MinRateThrottle, User100PerDayRateThrottle)
+def revoke_task_status(request, status_id):
+    revoke_task(status_id, request.user)
+    return {"detail": "Task successfully revoked"}
+
