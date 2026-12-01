@@ -20,12 +20,6 @@
                     Забыли пароль?
                 </a>
             </p>
-            <a href="{% url "social:begin" "google-oauth2" %}" class="google-button">
-                <i class="bi bi-google"></i>
-            </a>
-            <a href="{% url 'social:begin' 'github' %}" class="github-button">
-                <i class="bi bi-github"></i>
-            </a>
         </div>
     {% else %}
         {% include 'registration/already_login.html' %}

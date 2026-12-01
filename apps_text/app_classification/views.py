@@ -4,7 +4,7 @@ from django.contrib import messages
 from django.views import View
 
 from utilities.base_text_lang.base_status import BaseStatus
-from utilities.base_text_lang.base_view import BaseTextFileView
+from utilities.base_text_lang.base_view import BaseTextProcView
 from utilities.redis_com.errors import MaxLongOperationsError
 
 from apps_text.app_classification.forms import ClassifyForm
@@ -22,7 +22,7 @@ class ClassifyView(View):
             return ClassifyNotAuthView.as_view()(request, *args, **kwargs)
 
 
-class ClassifyNotAuthView(BaseTextFileView):
+class ClassifyNotAuthView(BaseTextProcView):
     template_name = "app_classification/classification_form.html"
     form_class = ClassifyForm
     success_url = reverse_lazy("classification_view")
