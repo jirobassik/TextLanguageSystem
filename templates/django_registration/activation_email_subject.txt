@@ -1,1 +1,1 @@
-Активация учетной записи на {{ site }}
+{% load i18n %}{% trans "Account activation on" %} {{ site.name }}

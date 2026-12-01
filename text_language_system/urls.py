@@ -23,7 +23,6 @@ from django.conf.urls.static import static
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("account/", include("apps.user_profile.urls"), name="account"),
-    path("social-auth/", include("social_django.urls", namespace="social")),
     path("", include("apps_text.text_language.urls")),
     path("json-download/", include("apps.file_view.urls")),
     path("language-detector/", include("apps_text.app_language.urls")),
@@ -37,3 +36,6 @@ urlpatterns = [
     path("status/", include("apps.text_language_status.urls")),
     path("__debug__/", include("debug_toolbar.urls")),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+if settings.DEBUG:
+    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

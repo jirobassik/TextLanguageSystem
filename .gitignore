@@ -165,4 +165,5 @@ backup/
 cert.crt
 cert.key
 settings/text_language_system/ser_const.py
-**/migrations/
+**/migrations/__pycache__/
+**/migrations/*.pyc

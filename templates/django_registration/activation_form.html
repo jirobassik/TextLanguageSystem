@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+{% load i18n %}
+{% load static %}
+{% block style %}{% static 'user_profile/css/registration/register.css' %}{% endblock %}
+{% block title %}Activate account{% endblock %}
+{% block content_main %}
+
+{% if activation_error %}
+<p>{% trans "Account activation failed." %}</p>
+{% else %}
+<div class="text-converter-form">
+    <h1 class="text-converter-form-text">Активация аккаунта</h1>
+    <form method="post">
+        {{ form.as_p }}
+        {% csrf_token %}
+        <input type="submit" value="{% trans 'Activate' %}"/>
+    </form>
+</div>
+{% endif %}
+
+{% endblock %}

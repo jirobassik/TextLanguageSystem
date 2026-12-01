@@ -26,6 +26,7 @@ SECRET_KEY = config("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
+DEBUG_HUEY = False
 
 ALLOWED_HOSTS = [
     "localhost",
@@ -49,7 +50,6 @@ DEFAULT_APPS = [
 ]
 
 THIRD_PARTY_APPS = [
-    "social_django",
     "django_extensions",
     "django_htmx",
     "ninja",
@@ -91,8 +91,6 @@ MIDDLEWARE = [
 
 AUTHENTICATION_BACKENDS = [
     "django.contrib.auth.backends.ModelBackend",
-    "social_core.backends.google.GoogleOAuth2",
-    "social_core.backends.github.GithubOAuth2",
 ]
 
 PASSWORD_HASHERS = [
@@ -102,12 +100,6 @@ PASSWORD_HASHERS = [
     "django.contrib.auth.hashers.BCryptSHA256PasswordHasher",
     "django.contrib.auth.hashers.ScryptPasswordHasher",
 ]
-
-SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = config("SOCIAL_AUTH_GOOGLE_OAUTH2_KEY")
-SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = config("SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET")
-
-SOCIAL_AUTH_GITHUB_KEY = config("SOCIAL_AUTH_GITHUB_KEY")
-SOCIAL_AUTH_GITHUB_SECRET = config("SOCIAL_AUTH_GITHUB_SECRET")
 
 ROOT_URLCONF = "text_language_system.urls"
 
@@ -137,7 +129,7 @@ DATABASES = {
         "ENGINE": "django.db.backends.postgresql_psycopg2",
         "NAME": "text_language_system",
         "USER": "postgres",
-        "PASSWORD": "postgres",
+        "PASSWORD": "danila02",
         "HOST": "localhost",
         "PORT": "5432",
     }
@@ -218,8 +210,7 @@ LOGIN_URL = "login"
 LOGOUT_URL = "logout"
 
 ACCOUNT_ACTIVATION_DAYS = 3
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"  # TODO надо будет изменить на настоящую почту
-
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.0/howto/static-files/
 

@@ -1,4 +1,6 @@
-Здравствуйте, {{ user.username }}.
-Для активации учетной записи пройдите по ссылке:
-https://{{ site }}/account/activate/{{ activation_key }}/
-Дней до окончания активации: {{ expiration_days }}
+{% load i18n %}
+{% trans "Activate account at" %} {{ site.name }}:
+
+https://{{ site.domain }}{% url 'django_registration_activate' %}?activation_key={{ activation_key }}
+
+{% blocktrans %}Link is valid for {{ expiration_days }} days.{% endblocktrans %}
