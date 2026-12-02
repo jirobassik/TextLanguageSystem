@@ -1,7 +1,6 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.views.generic import ListView, RedirectView
-
-from text_language_status.models import TextLanguageManagerModel
+from django.views.generic import ListView,RedirectView
+from apps.text_language_status.models import TextLanguageManagerModel
 from utilities.task.revoke_task import revoke_task
 
 class StatusListView(LoginRequiredMixin, ListView):
@@ -10,7 +9,9 @@ class StatusListView(LoginRequiredMixin, ListView):
     context_object_name = "status_obj"
 
     def get_queryset(self):
-        self.queryset = self.model.objects.filter(user=self.request.user, is_deleted=False)
+        self.queryset = self.model.objects.filter(
+            user=self.request.user, is_deleted=False
+        )
         return super().get_queryset()
 
     def get(self, request, *args, **kwargs):

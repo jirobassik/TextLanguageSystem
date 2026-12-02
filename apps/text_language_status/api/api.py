@@ -3,7 +3,7 @@ from django.http import HttpResponse, Http404
 from django.core.exceptions import ValidationError
 from ninja_extra import NinjaExtraAPI
 
-from text_language_status.api.schems import StatusOut
+from apps.text_language_status.api.schems import StatusOut
 from utilities.api.auth import ApiKey
 from utilities.api.docs.multiple_docs import MixedDocs
 from utilities.api.setup_throttle import (
@@ -11,7 +11,7 @@ from utilities.api.setup_throttle import (
     User100PerDayRateThrottle,
 )
 from ninja_extra.throttling import throttle
-from text_language_status.models import TextLanguageManagerModel
+from apps.text_language_status.models import TextLanguageManagerModel
 from utilities.api.docs.apps.status import status_api_kwargs, revoke_status_api_kwargs, description
 from utilities.task.revoke_task import revoke_task
 
