@@ -12,27 +12,26 @@ https://docs.djangoproject.com/en/5.0/ref/settings/
 
 import os
 from pathlib import Path
-
-from decouple import config
+import environ
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
+config = environ.Env(
+    DEBUG=(bool, False),
+    DEBUG_HEUY=(bool, False),
+    ALLOWED_HOSTS=(list, ['localhost', '127.0.0.1']),
+)
 
-# SECURITY WARNING: keep the secret key used in production secret!
+config.read_env(config.str('ENV_PATH', '.env.local'))
 SECRET_KEY = config("SECRET_KEY")
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-DEBUG_HUEY = False
+DEBUG = config.bool("DEBUG")
+DEBUG_HUEY = config.bool("DEBUG_HUEY")
 
-ALLOWED_HOSTS = [
-    "localhost",
-    "127.0.0.3",
-    "127.0.0.1",
-]
+ALLOWED_HOSTS = config.list("ALLOWED_HOSTS")
 
 INTERNAL_IPS = [
     "127.0.0.1",
@@ -126,12 +125,12 @@ WSGI_APPLICATION = "text_language_system.wsgi.application"
 
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.postgresql_psycopg2",
-        "NAME": "text_language_system",
-        "USER": "postgres",
-        "PASSWORD": "danila02",
-        "HOST": "localhost",
-        "PORT": "5432",
+        "ENGINE": config("POSTGRES_ENGINE"),
+        "NAME": config("POSTGRES_DB_NAME"),
+        "USER": config("POSTGRES_USER"),
+        "PASSWORD": config("POSTGRES_PASSWORD"),
+        "HOST": config("POSTGRES_HOST"),
+        "PORT": config("POSTGRES_PORT"),
     }
 }
 
@@ -139,16 +138,16 @@ SESSION_ENGINE = "django.contrib.sessions.backends.cache"
 
 CONN_MAX_AGE = 20  # The lifetime of a database connection
 
+REDIS_HOST = config("REDIS_HOST")
+REDIS_PORT = config("REDIS_PORT")
+REDIS_DB = 1
+
 CACHES = {
     "default": {
         "BACKEND": "django.core.cache.backends.redis.RedisCache",
-        "LOCATION": "redis://127.0.0.1:6379",
+        "LOCATION": f"redis://{REDIS_HOST}:{REDIS_PORT}",
     }
 }
-
-REDIS_HOST = "localhost"
-REDIS_PORT = 6379
-REDIS_DB = 1
 
 # Password validation
 # https://docs.djangoproject.com/en/5.0/ref/settings/#auth-password-validators
