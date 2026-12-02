@@ -1,5 +1,4 @@
-from settings import DATABASES
-from settings import DEBUG_HUEY
+from settings import DATABASES, DEBUG_HUEY, REDIS_PORT, REDIS_HOST, REDIS_DB
 
 HUEY = {
     'huey_class': "huey.PriorityRedisHuey",  # Huey implementation to use.
@@ -10,9 +9,9 @@ HUEY = {
     'utc': True,  # Use UTC for all times internally.
     'blocking': True,  # Perform blocking pop rather than poll Redis.
     'connection': {
-        'host': 'localhost',
-        'port': 6379,
-        'db': 0,
+        'host': REDIS_HOST,
+        'port': REDIS_PORT,
+        'db': REDIS_DB,
         'connection_pool': None,  # Definitely you should use pooling!
         # ... tons of other options, see redis-py for details.
 
