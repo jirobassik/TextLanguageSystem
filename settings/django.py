@@ -208,8 +208,15 @@ LOGIN_REDIRECT_URL = "text_language"
 LOGIN_URL = "login"
 LOGOUT_URL = "logout"
 
+# Django registration
 ACCOUNT_ACTIVATION_DAYS = 3
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+REGISTRATION_OPEN = True
+
+MAILERS = {
+    'default': {
+        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+    },
+}
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.0/howto/static-files/
 

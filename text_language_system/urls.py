@@ -27,7 +27,6 @@ urlpatterns = [
     path("json-download/", include("apps.file_view.urls")),
     path("language-detector/", include("apps_text.app_language.urls")),
     path("summarize-text/", include("apps_text.app_summarize.urls")),
-    path("classify-text/", include("apps_text.app_classification.urls")),
     path("sentiment-text/", include("apps_text.app_sentiment.urls")),
     path("extraction-entities-text/", include("apps_text.app_extraction.urls")),
     path("key-phrase-text/", include("apps_text.app_key_phrase.urls")),

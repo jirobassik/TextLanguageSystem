@@ -3,5 +3,5 @@
 {% block style %}{% static 'user_profile/css/registration/register_done.css' %}{% endblock %}
 {% block title %}Activation complete page{% endblock %}
 {% block content_main %}
-    <p class="success-message register-done">Учетная запись активирована!</p>
+    <p class="success-message register-done">Учетная запись активирована! Теперь можете <a href="{% url "login" %}">войти</a></p>
 {% endblock %}

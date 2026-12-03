@@ -1,4 +1,5 @@
 from django.http import HttpResponseRedirect
+from django.http.response import Http404
 from django.urls import reverse_lazy
 from django.contrib import messages
 from django.views import View
@@ -14,7 +15,12 @@ from utilities.server_request.error import SendError
 from utilities.converter import convert_to_serializable
 
 
-class ClassifyView(View):
+class HideMixin:
+    def dispatch(self, request, *args, **kwargs):
+        raise Http404
+
+
+class ClassifyView(HideMixin, View):
     def dispatch(self, request, *args, **kwargs):
         if request.user.is_authenticated:
             return ClassifyAuthView.as_view()(request, *args, **kwargs)
